@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+    <body>
+        <header th:fragment="header">
+            <h1>Application Inter'Act - TechLine Solutions</h1>
+            <nav>
+                <a th:href="@{/}">Accueil</a> |
+                <a th:href="@{/clients}">Clients</a> |
+                <a th:href="@{/techniciens}">Techniciens</a> |
+                <a th:href="@{/interventions}">Interventions</a> |
+                <a th:href="@{/login}">Login</a>
+            </nav>
+            <hr>
+        </header>
+    </body>
+</html>

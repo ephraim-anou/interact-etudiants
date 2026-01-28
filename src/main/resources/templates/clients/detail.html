@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Détail du client</title>
+    </head>
+    <body>
+        <div th:replace="~{fragments/header :: header}"></div>
+        <h1>Détail du client</h1>
+        <p>
+            Nom : <strong th:text="${client.nom}">Nom</strong>
+        </p>
+        <p>
+            Prénom : <strong th:text="${client.prenom}">Prénom</strong>
+        </p>
+        <p>
+            Email : <strong th:text="${client.email}">Email</strong>
+        </p>
+        <p>
+            Tél : <strong th:text="${client.telephone}">Tél</strong>
+        </p>
+        <a th:href="@{/clients}">Retour à la liste</a>
+        <div th:replace="~{fragments/footer :: footer}"></div>
+    </body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title th:text="${client == null} ? 'Ajouter un client': 'Modifier un client'"></title>
+    </head>
+    <body>
+        <div th:replace="~{fragments/header :: header}"></div>
+        <h1 th:text="${client == null} ? 'Ajouter un client': 'Modifier un client'"></h1>
+        <form method="post" th:action="@{/clients}">
+            <div hidden>
+                <label for="id" hidden></label>
+                <input hidden id="id" name="id" readonly th:value="${client?.id} ?: null" type="text"/>
+            </div>
+            <div>
+                <label for="nom">Nom :</label>
+                <input id="nom" name="nom" th:value="${client?.nom} ?: null" type="text"/>
+            </div>
+            <br><br>
+            <div>
+                <label for="prenom">Prénom :</label>
+                <input id="prenom" name="prenom" th:value="${client?.prenom} ?: null" type="text"/>
+            </div>
+            <br><br>
+            <div>
+                <label for="email">Email :</label>
+                <input id="email" name="email" th:value="${client?.email} ?: null" type="text"/>
+            </div>
+            <br><br>
+            <div>
+                <label for="telephone">Tél :</label>
+                <input id="telephone" name="telephone" th:value="${client?.telephone} ?: null" type="text"/>
+            </div>
+            <br><br>
+            <button type="submit">Enregistrer</button>
+        </form>
+        <a th:href="@{/clients}">Retour à la liste</a>
+        <div th:replace="~{fragments/footer :: footer}"></div>
+    </body>
+</html>

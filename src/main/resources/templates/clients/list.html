@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Liste des clients</title>
+    </head>
+    <body>
+        <div th:replace="~{fragments/header :: header}"></div>
+        <h1>Liste des clients</h1>
+        <p th:if="${#lists.isEmpty(clients)}">Liste de client vide</p>
+        <a th:href="@{/clients/new}">Ajouter un client</a>
+        <ul>
+            <li th:each="client : ${clients}">
+                <span th:text="${client.nom}">Nom</span>
+                <span th:text="${client.prenom}">Prénom</span>
+                - <a th:href="@{/clients/{id}(id=${client.id})}">Détail</a>
+                - <a th:href="@{/clients/{id}/edit(id=${client.id})}">Modifier</a>
+                - <a th:href="@{/clients/{id}/delete(id=${client.id})}">Supprimer</a>
+            </li>
+        </ul>
+        <div th:replace="~{fragments/footer :: footer}"></div>
+    </body>
+</html>
