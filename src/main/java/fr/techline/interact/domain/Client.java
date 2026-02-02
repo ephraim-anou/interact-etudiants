@@ -1,11 +1,23 @@
 package fr.techline.interact.domain;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
 public class Client {
 
     private Long id;
+    @NotBlank(message = "Le nom est obligatoire")
+    @Size(min = 2, message = "Le nom doit contenir au moins 2 caractères")
     private String nom;
+    @NotBlank(message = "Le prénom est obligatoire")
+    @Size(min = 2, message = "Le prénom doit contenir au moins 2 caractères")
     private String prenom;
+    @NotBlank(message = "L'email est obligatoire")
+    @Email
     private String email;
+    @NotBlank(message = "Le télephone est obligatoire")
+    @Size(min = 4, max = 15, message = "Le télephone doit être valide")
     private String telephone;
 
     public Client() {

@@ -2,8 +2,10 @@ package fr.techline.interact.controller;
 
 import fr.techline.interact.domain.Client;
 import fr.techline.interact.service.ClientService;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -27,17 +29,22 @@ public class ClientController {
     }
 
     @GetMapping("/clients/new")
-    public String newClient() {
+    public String newClient(Model model) {
+
+        model.addAttribute("client", new Client());
         return "clients/form";
+
     }
 
     @PostMapping("/clients")
-    public String saveClient(@ModelAttribute Client client
+    public String saveClient(@Valid @ModelAttribute Client client, BindingResult result, Model model
 //            @RequestParam Long id, @RequestParam String nom, @RequestParam String prenom,
 //                             @RequestParam String email,
 //                             @RequestParam String telephone
     ) {
-
+        if (result.hasErrors()) {
+            return "clients/form";
+        }
 //        Client client = new Client();
 //        client.setNom(nom);
 //        client.setPrenom(prenom);
