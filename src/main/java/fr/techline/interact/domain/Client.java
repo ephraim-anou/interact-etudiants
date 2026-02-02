@@ -1,12 +1,18 @@
 package fr.techline.interact.domain;
 
+import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+@Entity
 public class Client {
 
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(nullable = false)
     @NotBlank(message = "Le nom est obligatoire")
     @Size(min = 2, message = "Le nom doit contenir au moins 2 caractères")
     private String nom;
