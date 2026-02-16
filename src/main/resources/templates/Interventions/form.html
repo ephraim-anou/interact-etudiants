@@ -1,0 +1,6 @@
+<h1>Ajouter un Technicien</h1>
+<form th:action="@{/techniciens}" th:object="${technicien}" method="post">
+    <input type="text" th:field="*{nom}" placeholder="Nom" required />
+    <input type="text" th:field="*{specialite}" placeholder="Spécialité" />
+    <button type="submit">Enregistrer</button>
+</form>

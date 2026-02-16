@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Détail de l'Intervention</title>
+</head>
+<body>
+<h1>Détail de l'Intervention #<span th:text="${intervention.id}">0</span></h1>
+
+<ul>
+  <li><strong>Date et Heure :</strong>
+    <span th:text="${#temporals.format(intervention.dateHeure, 'dd/MM/yyyy HH:mm')}"></span></li>
+
+  <li><strong>Statut :</strong>
+    <span th:text="${intervention.statut}"></span></li>
+
+  <li><strong>Client :</strong>
+    <span th:text="${intervention.client.nom + ' ' + intervention.client.prenom}"></span>
+    (<span th:text="${intervention.client.email}"></span>)</li>
+
+  <li><strong>Technicien :</strong>
+    <span th:text="${intervention.technicien != null ? intervention.technicien.nom : 'Non assigné'}"></span></li>
+
+  <li><strong>Description / Notes :</strong><br>
+    <p th:text="${intervention.description}">Aucune description fournie.</p></li>
+</ul>
+
+<hr>
+<a th:href="@{/interventions}"> Retour à la liste</a> |
+<a th:href="@{/interventions/{id}/delete(id=${intervention.id})}"
+   onclick="return confirm('Supprimer ?')">Supprimer cette intervention</a>
+</body>
+</html>

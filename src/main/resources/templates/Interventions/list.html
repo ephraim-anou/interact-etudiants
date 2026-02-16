@@ -1,0 +1,10 @@
+<a th:href="@{/techniciens/new}">+ Ajouter un technician</a>
+<table border="1">
+    <tr th:each="t : ${techniciens}">
+        <td th:text="${t.nom}"></td>
+        <td th:text="${t.specialite}"></td>
+        <td>
+            <a th:href="@{/techniciens/{id}/delete(id=${t.id})}">Supprimer</a>
+        </td>
+    </tr>
+</table>

@@ -2,72 +2,45 @@ package fr.techline.interact.controller;
 
 import fr.techline.interact.domain.Client;
 import fr.techline.interact.service.ClientService;
-import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
+@RequestMapping("/clients")
 public class ClientController {
 
-    private final ClientService clientService = new ClientService();
+    private final ClientService clientService;
 
-    @GetMapping("/clients")
-    public String listClients(Model model) {
+    public ClientController(ClientService clientService) {
+        this.clientService = clientService;
+    }
+
+    // Afficher la liste des clients
+    @GetMapping
+    public String list(Model model) {
         model.addAttribute("clients", clientService.getAll());
         return "clients/list";
     }
 
-    @GetMapping("/clients/{id}")
-    public String detailClient(@PathVariable Long id, Model model) {
-        model.addAttribute("client", clientService.getById(id));
-        return "clients/detail";
-    }
-
-    @GetMapping("/clients/new")
-    public String newClient(Model model) {
-
+    // Afficher le formulaire d'ajout
+    @GetMapping("/new")
+    public String createForm(Model model) {
         model.addAttribute("client", new Client());
         return "clients/form";
-
     }
 
-    @PostMapping("/clients")
-    public String saveClient(@Valid @ModelAttribute Client client, BindingResult result, Model model
-//            @RequestParam Long id, @RequestParam String nom, @RequestParam String prenom,
-//                             @RequestParam String email,
-//                             @RequestParam String telephone
-    ) {
-        if (result.hasErrors()) {
-            return "clients/form";
-        }
-//        Client client = new Client();
-//        client.setNom(nom);
-//        client.setPrenom(prenom);
-//        client.setEmail(email);
-//        client.setTelephone(telephone);
-
-        // Possibilité de créer l'objet client et d'initialiser directement ses attributs via le constructeur dédié :
-//        Client client = new Client(id, nom, prenom, email, telephone);
-
+    // Enregistrer un nouveau client (POST)
+    @PostMapping
+    public String save(@ModelAttribute Client client) {
         clientService.save(client);
-        return "redirect:/clients";
+        return "redirect:/clients"; // Redirige vers la liste après succès
     }
 
-    @GetMapping("/clients/{id}/edit")
-    public String editClient(@PathVariable Long id, Model model) {
-        model.addAttribute("client", clientService.getById(id));
-        return "clients/form";
-    }
-
-    @GetMapping("/clients/{id}/delete")
-    public String deleteClient(@PathVariable Long id) {
+    // Supprimer un client
+    @GetMapping("/{id}/delete")
+    public String delete(@PathVariable Long id) {
         clientService.delete(id);
         return "redirect:/clients";
     }
-
 }
