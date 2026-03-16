@@ -1,6 +1,63 @@
-<h1>Ajouter un Technicien</h1>
-<form th:action="@{/techniciens}" th:object="${technicien}" method="post">
-    <input type="text" th:field="*{nom}" placeholder="Nom" required />
-    <input type="text" th:field="*{specialite}" placeholder="Spécialité" />
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nouvelle intervention</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<h1>Nouvelle intervention</h1>
+
+<form method="post" th:action="@{/interventions}" th:object="${intervention}">
+
+    <input type="hidden" th:field="*{id}" />
+
+    <div>
+        <label for="client">Client :</label>
+        <select id="client" name="client.id" required>
+            <option value="">-- Sélectionner un client --</option>
+            <option th:each="c : ${clients}"
+                    th:value="${c.id}"
+                    th:text="${c.nom + ' ' + c.prenom}"
+                    th:selected="${intervention.client != null && intervention.client.id == c.id}">
+            </option>
+        </select>
+    </div>
+    <br>
+
+    <div>
+        <label for="technicien">Technicien :</label>
+        <select id="technicien" name="technicien.id">
+            <option value="">-- Non assigné --</option>
+            <option th:each="t : ${techniciens}"
+                    th:value="${t.id}"
+                    th:text="${t.nom}"
+                    th:selected="${intervention.technicien != null && intervention.technicien.id == t.id}">
+            </option>
+        </select>
+    </div>
+    <br>
+
+    <div>
+        <label for="dateHeure">Date et heure :</label>
+        <input type="datetime-local" id="dateHeure" name="dateHeure"
+               th:value="${intervention.dateHeure}" required />
+    </div>
+    <br>
+
+    <div>
+        <label for="description">Description :</label><br>
+        <textarea id="description" name="description" rows="4" cols="50"
+                  th:text="${intervention.description}"></textarea>
+    </div>
+    <br>
+
     <button type="submit">Enregistrer</button>
 </form>
+
+<a th:href="@{/interventions}">Retour à la liste</a>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

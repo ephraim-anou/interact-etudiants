@@ -1,10 +1,59 @@
-<a th:href="@{/techniciens/new}">+ Ajouter un technician</a>
-<table border="1">
-    <tr th:each="t : ${techniciens}">
-        <td th:text="${t.nom}"></td>
-        <td th:text="${t.specialite}"></td>
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des interventions</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<h1>Liste des interventions</h1>
+
+<form method="get" action="/interventions">
+    <label for="statut">Filtrer par statut :</label>
+    <select id="statut" name="statut">
+        <option value="">-- Tous --</option>
+        <option th:each="s : ${statuts}"
+                th:value="${s}"
+                th:text="${s}"
+                th:selected="${s == statutSelectionne}">
+        </option>
+    </select>
+    <button type="submit">Filtrer</button>
+</form>
+
+<br>
+<a th:href="@{/interventions/new}">+ Nouvelle intervention</a>
+
+<p th:if="${#lists.isEmpty(interventions)}">Aucune intervention trouvée.</p>
+
+<table border="1" th:if="${!#lists.isEmpty(interventions)}">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Date / Heure</th>
+        <th>Statut</th>
+        <th>Client</th>
+        <th>Technicien</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="i : ${interventions}">
+        <td th:text="${i.id}"></td>
+        <td th:text="${#temporals.format(i.dateHeure, 'dd/MM/yyyy HH:mm')}"></td>
+        <td th:text="${i.statut}"></td>
+        <td th:text="${i.client.nom + ' ' + i.client.prenom}"></td>
+        <td th:text="${i.technicien != null ? i.technicien.nom : 'Non assigné'}"></td>
         <td>
-            <a th:href="@{/techniciens/{id}/delete(id=${t.id})}">Supprimer</a>
+            <a th:href="@{/interventions/{id}(id=${i.id})}">Détail</a> |
+            <a th:href="@{/interventions/{id}/delete(id=${i.id})}"
+               onclick="return confirm('Supprimer ?')">Supprimer</a>
         </td>
     </tr>
+    </tbody>
 </table>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Détail du technicien</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<h1>Détail du technicien</h1>
+
+<p>Nom : <strong th:text="${technicien.nom}"></strong></p>
+<p>Spécialité : <strong th:text="${technicien.specialite}"></strong></p>
+
+<a th:href="@{/techniciens}">Retour à la liste</a>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

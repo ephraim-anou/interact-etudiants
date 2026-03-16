@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter un technicien</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<h1>Ajouter un technicien</h1>
+
+<form th:action="@{/techniciens}" th:object="${technicien}" method="post">
+    <div>
+        <label for="nom">Nom :</label>
+        <input type="text" id="nom" th:field="*{nom}" required />
+    </div>
+    <br>
+    <div>
+        <label for="specialite">Spécialité :</label>
+        <input type="text" id="specialite" th:field="*{specialite}" />
+    </div>
+    <br>
+    <button type="submit">Enregistrer</button>
+</form>
+
+<a th:href="@{/techniciens}">Retour à la liste</a>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des techniciens</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<h1>Liste des techniciens</h1>
+<a th:href="@{/techniciens/new}">+ Ajouter un technicien</a>
+
+<p th:if="${#lists.isEmpty(techniciens)}">Aucun technicien trouvé.</p>
+
+<table border="1" th:if="${!#lists.isEmpty(techniciens)}">
+    <thead>
+    <tr>
+        <th>Nom</th>
+        <th>Spécialité</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="t : ${techniciens}">
+        <td th:text="${t.nom}"></td>
+        <td th:text="${t.specialite}"></td>
+        <td>
+            <a th:href="@{/techniciens/{id}/delete(id=${t.id})}"
+               onclick="return confirm('Supprimer ?')">Supprimer</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
