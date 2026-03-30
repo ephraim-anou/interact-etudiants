@@ -1,0 +1,43 @@
+### 1 - Login correct
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "P@assvv0rd"
+}
+
+###
+
+### 2 - Mauvais mot de passe
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "mauvaismdp"
+}
+
+###
+
+### 3 - Sans token (doit retourner 401)
+GET http://localhost:8080/api/interventions
+
+###
+
+### 4 - Avec token (doit retourner 200)
+GET http://localhost:8080/api/interventions
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc3NDg2NTQ3NywiZXhwIjoxNzc0OTUxODc3fQ.M_fKkv2ULCfjU-Ts5RE4kWGmqTEwDx6I-PH98Bcezi8
+
+### Login avec compte TECH
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "tech",
+  "password": "P@assvv0rd"
+}
+
+### Acces admin avec role TECH (doit retourner 403)
+GET http://localhost:8080/admin/test
+Authorization: Bearer TON_TOKEN_TECH
