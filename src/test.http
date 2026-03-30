@@ -40,4 +40,3 @@ Content-Type: application/json
 
 ### Acces admin avec role TECH (doit retourner 403)
 GET http://localhost:8080/admin/test
-Authorization: Bearer TON_TOKEN_TECH
