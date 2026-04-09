@@ -8,6 +8,7 @@ import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder; // Import ajouté
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -22,10 +23,15 @@ public class AuthController {
 
     private final UtilisateurRepository utilisateurRepository;
     private final JwtService jwtService;
+    private final BCryptPasswordEncoder passwordEncoder; // Ajouté
 
-    public AuthController(UtilisateurRepository utilisateurRepository, JwtService jwtService) {
+    // Constructeur mis à jour pour injecter le passwordEncoder
+    public AuthController(UtilisateurRepository utilisateurRepository,
+                          JwtService jwtService,
+                          BCryptPasswordEncoder passwordEncoder) {
         this.utilisateurRepository = utilisateurRepository;
         this.jwtService = jwtService;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @GetMapping("/login")
@@ -41,6 +47,7 @@ public class AuthController {
         Optional<Utilisateur> optUtilisateur =
                 utilisateurRepository.findByUsername(loginRequest.getUsername());
 
+        // 1. On vérifie si l'utilisateur existe
         if (optUtilisateur.isEmpty()) {
             return ResponseEntity
                     .status(HttpStatus.UNAUTHORIZED)
@@ -49,12 +56,16 @@ public class AuthController {
 
         Utilisateur utilisateur = optUtilisateur.get();
 
-        if (!utilisateur.getPassword().equals(loginRequest.getPassword())) {
+        // 2. ✅ REMPLACEMENT CRUCIAL : On utilise .matches()
+        // loginRequest.getPassword() est le mot de passe en CLAIR envoyé par l'utilisateur
+        // utilisateur.getPassword() est le HASH stocké en base de données
+        if (!passwordEncoder.matches(loginRequest.getPassword(), utilisateur.getPassword())) {
             return ResponseEntity
                     .status(HttpStatus.UNAUTHORIZED)
                     .body(Map.of("error", "Identifiants invalides"));
         }
 
+        // 3. Si c'est bon, on génère le token
         String token = jwtService.generateToken(utilisateur);
 
         // Stocker le token dans un cookie
